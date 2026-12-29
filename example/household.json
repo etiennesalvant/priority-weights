@@ -1,0 +1,37 @@
+{
+  "idle": 0.065,
+  "margin": 0.09,
+  "discount": 0.55,
+  "memory_seconds": 90,
+  "needs": {
+    "hydration": {"group": "physiological"},
+    "warmth": {"group": "physiological"},
+    "nutrition": {"group": "physiological"},
+    "sleep": {"group": "physiological"},
+    "security": {"group": "safety", "weight": 1.9, "critical": 0.82},
+    "recovery": {"group": "safety"},
+    "comfort": {"group": "safety", "weight": 0.8, "critical": 2},
+    "connection": {"group": "belonging"},
+    "confidence": {"group": "esteem"},
+    "curiosity": {"group": "growth"}
+  },
+  "actions": [
+    {"id": "water", "primary": "hydration", "effects": {"hydration": 0.7}, "consumes": {"water": 1}},
+    {
+      "id": "tea", "primary": "hydration", "effects": {"hydration": 0.55, "warmth": 0.4},
+      "requires": ["heat"], "consumes": {"water": 1, "leaves": 1}, "cost": 0.035,
+      "when": {"fragrant": {"comfort": 0.12}, "restorative": {"recovery": 0.18}, "shared": {"connection": 0.25}},
+      "hold": 24
+    },
+    {"id": "eat", "primary": "nutrition", "effects": {"nutrition": 0.75, "warmth": 0.1}, "consumes": {"meal": 1}},
+    {"id": "cook", "produces": {"meal": 2}, "consumes": {"ingredients": 1}, "requires": ["heat"], "cost": 0.055, "hold": 26},
+    {"id": "fetch_water", "produces": {"water": 2}, "requires": ["well"], "cost": 0.09, "periods": {"day": 1.15, "night": 0.2}},
+    {"id": "blanket", "primary": "warmth", "effects": {"warmth": 0.45}, "hold": 40},
+    {"id": "latch", "primary": "security", "effects": {"security": 0.95}, "cost": 0.04},
+    {"id": "sleep", "primary": "sleep", "effects": {"sleep": 0.9}, "periods": {"night": 1.4, "day": 0.55}, "hold": 75},
+    {"id": "radio", "primary": "connection", "effects": {"connection": 0.55, "curiosity": 0.12}, "requires": ["signal"], "periods": {"night": 1.35}, "hold": 48},
+    {"id": "read", "primary": "curiosity", "effects": {"curiosity": 0.55, "confidence": 0.08}, "periods": {"night": 1.6}, "hold": 55},
+    {"id": "tidy", "primary": "confidence", "effects": {"confidence": 0.48}, "periods": {"day": 1.6, "night": 0.2}, "cost": 0.03},
+    {"id": "explore", "primary": "curiosity", "effects": {"curiosity": 0.46, "confidence": 0.35, "sleep": -0.18}, "requires": ["safe_trail"], "periods": {"day": 1.5, "night": 0.12}, "cost": 0.14}
+  ]
+}

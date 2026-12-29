@@ -1,0 +1,19 @@
+; Priority Weights • standalone example, not needed in a host game.
+config_version=5
+
+[application]
+config/name="Priority Weights Lab"
+run/main_scene="res://example/lab.tscn"
+config/features=PackedStringArray("4.4", "Mobile")
+
+[display]
+window/size/viewport_width=1200
+window/size/viewport_height=780
+window/size/window_width_override=1080
+window/size/window_height_override=702
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+environment/defaults/default_clear_color=Color(0.039, 0.075, 0.11, 1)
